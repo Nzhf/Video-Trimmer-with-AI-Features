@@ -56,7 +56,7 @@ A modern, full-stack video trimming application with AI-powered transcription an
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/video-trimmer.git
+git clone https://github.com/YOUR_USERNAME/Video-Trimmer-with-AI-Features.git
 cd video-trimmer
 ```
 

@@ -10,8 +10,9 @@
 
 import axios from 'axios';
 
-// Base API URL
-const API_BASE_URL = 'http://localhost:3000/api/ai';
+// Base API URL — derived from the shared VITE_API_BASE_URL env variable.
+// Falls back to localhost for local development.
+const API_BASE_URL = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'}/ai`;
 
 /**
  * TASK: Transcribe video audio to text

@@ -18,7 +18,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors());
+// CORS: In production, restrict to the Vercel frontend domain.
+// Set ALLOWED_ORIGINS env var to a comma-separated list of allowed origins.
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(',')
+    : ['http://localhost:5173'];
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ['GET', 'POST'],
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -61,10 +69,9 @@ const cleanupOldFiles = () => {
     });
 };
 
-// **TEMPORARILY DISABLED FOR DEBUGGING**
-// Run cleanup every 30 minutes
-// setInterval(cleanupOldFiles, 30 * 60 * 1000);
-// console.log('[Server] Automatic file cleanup scheduled (every 30 minutes)');
+// Run cleanup every 30 minutes to keep ephemeral disk usage low
+setInterval(cleanupOldFiles, 30 * 60 * 1000);
+console.log('[Server] Automatic file cleanup scheduled (every 30 minutes)');
 
 // API Routes
 app.use('/api/video', videoRoutes);

@@ -30,7 +30,7 @@ const transcribeAudio = async (audioPath) => {
 
         const transcription = await groq.audio.transcriptions.create({
             file: fs.createReadStream(audioPath),
-            model: 'whisper-large-v3',
+            model: 'whisper-large-v3-turbo',
             response_format: 'json',
             temperature: 0.0  // Deterministic output
         });

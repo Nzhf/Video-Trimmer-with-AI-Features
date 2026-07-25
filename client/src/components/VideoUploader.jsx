@@ -80,7 +80,7 @@ const VideoUploader = ({ onUpload, isUploading, uploadProgress, error }) => {
               {error ? (
                 <span className="text-red-500">{error}</span>
               ) : (
-                "Drag and drop your video file here, or click to browse. Supports MP4, MOV, MKV up to 500MB."
+                "Drag and drop your video file here, or click to browse. Supports MP4, MOV, MKV up to 100MB."
               )}
             </p>
 

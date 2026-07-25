@@ -37,7 +37,34 @@ const transcribeAudio = async (audioPath) => {
 
         console.log(`[Groq Service] Transcription complete (${transcription.text.length} chars)`);
 
-        return transcription.text;
+        const rawText = transcription.text;
+        if (!rawText || rawText.trim().length === 0) {
+            return rawText;
+        }
+
+        // Apply language policy: Keep English and Malay as-is. Translate all other languages to English.
+        const langCheckCompletion = await groq.chat.completions.create({
+            model: 'llama-3.3-70b-versatile',
+            messages: [
+                {
+                    role: 'system',
+                    content: `You are a language processing assistant. 
+Check the language of the provided text.
+- If the text is in English or Malay (Bahasa Melayu), output the text EXACTLY as provided without changing anything.
+- If the text is in any OTHER language (e.g. Mandarin, Spanish, French, Japanese, Tamil, etc.), translate the entire text into clear English.
+Return ONLY the final text without explanations or extra markers.`
+                },
+                {
+                    role: 'user',
+                    content: rawText
+                }
+            ],
+            temperature: 0.1,
+            max_tokens: 2000
+        });
+
+        const processedText = langCheckCompletion.choices[0].message.content.trim();
+        return processedText || rawText;
 
     } catch (error) {
         console.error('[Groq Service] Transcription error:', error.message);
@@ -62,19 +89,23 @@ const generateSummary = async (transcriptionText, format = 'bullets') => {
         const prompt = buildSummaryPrompt(transcriptionText, format);
 
         const completion = await groq.chat.completions.create({
-            model: 'llama-3.3-70b-versatile',  // Updated to current supported model
+            model: 'llama-3.3-70b-versatile',
             messages: [
                 {
                     role: 'system',
-                    content: 'You are a professional video summarization assistant. Create clear, concise summaries that capture the main points and key takeaways.'
+                    content: `You are a professional video summarization assistant. Create clear, concise summaries that capture the main points and key takeaways.
+                    
+LANGUAGE RULE:
+- If the transcription is in Malay (Bahasa Melayu), write the summary in Malay.
+- If the transcription is in English or any other language, write the summary in English.`
                 },
                 {
                     role: 'user',
                     content: prompt
                 }
             ],
-            temperature: 0.3,  // Slightly creative but mostly deterministic
-            max_tokens: 500    // Limit summary length
+            temperature: 0.3,
+            max_tokens: 500
         });
 
         const summary = completion.choices[0].message.content;

@@ -141,7 +141,7 @@ router.post('/transcribe', async (req, res) => {
  * Process Flow:
  * 1. Check cache for existing summary in requested format
  * 2. Get transcription (from request, cache, or auto-transcribe)
- * 3. Generate summary using Groq Llama
+ * 3. Generate summary using Groq Qwen
  * 4. Cache and return result
  */
 router.post('/summarize', async (req, res) => {
@@ -198,7 +198,7 @@ router.post('/summarize', async (req, res) => {
             });
         }
 
-        // Generate summary using Groq Llama
+        // Generate summary using Groq Qwen3.6-27b
         console.log(`[AI Routes] Generating ${format} summary...`);
         const summary = await generateSummary(transcriptionText, format);
 

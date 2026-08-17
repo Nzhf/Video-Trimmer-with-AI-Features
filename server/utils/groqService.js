@@ -5,7 +5,7 @@
  * 
  * This service provides two main capabilities:
  * 1. Speech-to-text transcription using Whisper (all languages)
- * 2. Text summarization using Llama models (bullet or paragraph format)
+ * 2. Text summarization using Qwen models (bullet or paragraph format)
  */
 
 const Groq = require('groq-sdk');
@@ -44,7 +44,7 @@ const transcribeAudio = async (audioPath) => {
 
         // Apply language policy: Keep English and Malay as-is. Translate all other languages to English.
         const langCheckCompletion = await groq.chat.completions.create({
-            model: 'llama-3.3-70b-versatile',
+            model: 'qwen/qwen3.6-27b',
             messages: [
                 {
                     role: 'system',
@@ -79,7 +79,7 @@ Return ONLY the final text without explanations or extra markers.`
  * @param {string} format - Summary format: 'bullets' or 'paragraph'
  * @returns {Promise<string>} - Resolves with formatted summary
  * 
- * Uses llama-3.3-70b-versatile for high-quality summaries
+ * Uses Qwen3.6-27b for high-quality summaries
  */
 const generateSummary = async (transcriptionText, format = 'bullets') => {
     try {
@@ -89,7 +89,7 @@ const generateSummary = async (transcriptionText, format = 'bullets') => {
         const prompt = buildSummaryPrompt(transcriptionText, format);
 
         const completion = await groq.chat.completions.create({
-            model: 'llama-3.3-70b-versatile',
+            model: 'qwen/qwen3.6-27b',
             messages: [
                 {
                     role: 'system',

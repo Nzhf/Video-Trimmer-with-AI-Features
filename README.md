@@ -14,7 +14,7 @@ A modern, full-stack video trimming application with AI-powered transcription an
 
 ### AI-Powered Features
 - 🎤 **Multi-Language Transcription** - Convert speech to text using Groq's Whisper Large V3 (supports all languages)
-- ✨ **AI Summarization** - Generate concise summaries with Llama 3.3 (bullet points or paragraph format)
+- ✨ **AI Summarization** - Generate concise summaries with Groq qwen3.6-27b (bullet points or paragraph format)
 - 💾 **Smart Caching** - Automatic transcription/summary caching to save API quota
 - 🔄 **Real-time Processing** - Live progress indicators for all AI operations
 
@@ -43,7 +43,7 @@ A modern, full-stack video trimming application with AI-powered transcription an
 
 ### AI Services
 - **Groq Whisper Large V3** - Speech-to-text transcription
-- **Groq Llama 3.3 70B** - Text summarization
+- **Groq Qwen3.6-27b** - Text summarization
 
 ## 📋 Prerequisites
 
@@ -174,7 +174,7 @@ video-trimmer/
 
 ### AI Integration
 - **Whisper Large V3** - Multi-language support (141 languages)
-- **Llama 3.3 70B** - Advanced summarization with custom prompts
+- **qwen/qwen3.6-27b** - Advanced summarization with custom prompts
 - **Smart Caching** - Reduces API calls and improves response time
 - **Automatic Cleanup** - Audio files deleted immediately after transcription
 
